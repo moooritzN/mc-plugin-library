@@ -9,7 +9,6 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EnderDragon;
-import org.bukkit.entity.Player;
 
 /**
  * Befehl {@code /enderdrache} (zeigt den Zustand aller Drachenkämpfe) und {@code /enderdrache reload}.
@@ -20,15 +19,11 @@ final class DragonCommand {
     private DragonCommand() {
     }
 
-    static LiteralCommandNode<CommandSourceStack> create(AdvancedEnderDragonPlugin plugin, IslandBoundary boundary) {
+    static LiteralCommandNode<CommandSourceStack> create(AdvancedEnderDragonPlugin plugin) {
         return Commands.literal("enderdrache")
                 .requires(source -> source.getSender().hasPermission(AdvancedEnderDragonPlugin.ADMIN_PERMISSION))
                 .executes(context -> {
-                    CommandSender sender = context.getSource().getSender();
-                    sendStatus(plugin, sender);
-                    if (sender instanceof Player player) {
-                        sender.sendMessage(Text.mm("<gray>Insel-Grenze für dich: " + boundary.describe(player)));
-                    }
+                    sendStatus(plugin, context.getSource().getSender());
                     return Command.SINGLE_SUCCESS;
                 })
                 .then(Commands.literal("reload")
