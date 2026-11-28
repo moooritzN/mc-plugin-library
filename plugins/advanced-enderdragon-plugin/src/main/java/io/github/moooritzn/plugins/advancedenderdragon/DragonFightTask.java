@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Läuft einmal pro Sekunde und kümmert sich in jeder End-Welt mit laufendem Drachenkampf um
- * Lebenspunkte, Kristall-Wiederherstellung, Blitzwellen und die Insel-Grenze.
+ * Lebenspunkte, Kristall-Wiederherstellung und Blitzwellen.
  */
 final class DragonFightTask implements Runnable {
 
@@ -24,14 +24,12 @@ final class DragonFightTask implements Runnable {
 
     private final AdvancedEnderDragonPlugin plugin;
     private final LightningStrikes lightning;
-    private final IslandBoundary islandBoundary;
     /** Sekunden bis zur nächsten Blitzwelle, je Welt. */
     private final Map<UUID, Integer> lightningCountdown = new HashMap<>();
 
-    DragonFightTask(AdvancedEnderDragonPlugin plugin, LightningStrikes lightning, IslandBoundary islandBoundary) {
+    DragonFightTask(AdvancedEnderDragonPlugin plugin, LightningStrikes lightning) {
         this.plugin = plugin;
         this.lightning = lightning;
-        this.islandBoundary = islandBoundary;
     }
 
     @Override
@@ -41,20 +39,9 @@ final class DragonFightTask implements Runnable {
                 continue;
             }
             EnderDragon dragon = findDragon(world);
-            boolean active = dragon != null && dragon.getPhase() != EnderDragon.Phase.DYING;
-            // Insel-Grenze nur beim ersten (originalen) Drachen – nach dem ersten Sieg ist das äußere End frei,
-            // auch wenn später ein Drache neu beschworen wird
-            DragonBattle battle = world.getEnderDragonBattle();
-            boolean originalDragon = battle != null && !battle.hasBeenPreviouslyKilled();
-            plugin.setFightActive(world, active, active && originalDragon);
-            if (!active) {
+            if (dragon == null || dragon.getPhase() == EnderDragon.Phase.DYING) {
                 lightningCountdown.remove(world.getUID());
                 continue;
-            }
-            // Zuerst die Insel-Grenze, damit sie auch greift, falls ein späterer Schritt fehlschlägt.
-            // Auch stillstehende Spieler prüfen (z.B. per Enderperle über die Grenze gelangt).
-            for (Player player : world.getPlayers()) {
-                islandBoundary.check(player, player.getLocation());
             }
             plugin.applyHealth(dragon);
             plugin.restoreCrystalsIfDue(dragon);
