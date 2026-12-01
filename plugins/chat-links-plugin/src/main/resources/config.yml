@@ -1,0 +1,20 @@
+# ChatLinks – macht Links in Chat-Nachrichten automatisch anklickbar.
+# Spieler schreiben den Link einfach in den Chat, ein Befehl oder https:// davor ist nicht nötig.
+# Änderungen mit /chatlinks reload übernehmen (Berechtigung: chatlinks.admin).
+#
+# Erkannt werden:
+#  - Links mit http:// oder https://          (z.B. https://papermc.io/downloads)
+#  - Links mit www.                           (z.B. www.example.de)
+#  - Domains ohne beides, aber nur mit einer der Endungen unten (z.B. example.de, youtube.com/watch?v=...)
+# Links ohne http(s):// öffnen sich mit https://. E-Mail-Adressen werden nicht verlinkt.
+# Wer anklickbare Links schreiben darf, steuert die Berechtigung chatlinks.use (Standard: alle).
+
+# Domain-Endungen, die auch ohne https:// und www. als Link erkannt werden.
+# Bewusst eine Liste, damit nicht jedes Wort mit Punkt (z.B. "hallo.du") zum Link wird.
+Domain-Endungen: [de, com, net, org, eu, at, ch, io, gg, tv, me, info, dev, app, co, uk, nl, fr, xyz, online, shop]
+
+# Aussehen des Links im Chat (MiniMessage). <link> = der Link-Text, wie ihn der Spieler geschrieben hat.
+Link-Format: "<aqua><underlined><link></underlined></aqua>"
+
+# Text beim Überfahren mit der Maus (MiniMessage). <url> = die Adresse, die geöffnet wird. Leer = kein Hover-Text.
+Hover-Text: "<gray>Klicken, um <white><url></white> zu öffnen"

@@ -1,0 +1,13 @@
+name: ChatLinks
+version: '${version}'
+main: io.github.moooritzn.plugins.chatlinks.ChatLinksPlugin
+api-version: '${apiVersion}'
+description: Macht Links im Chat anklickbar – auch ohne https://
+
+permissions:
+  chatlinks.use:
+    description: Links in eigenen Chat-Nachrichten werden anklickbar
+    default: true
+  chatlinks.admin:
+    description: Erlaubt /chatlinks reload
+    default: op
